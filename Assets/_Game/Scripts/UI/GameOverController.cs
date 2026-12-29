@@ -30,23 +30,14 @@ public class GameOverController : MonoBehaviour
 
     public void CheckBalance()
     {
-        Debug.Log("CheckBalance called");
-        Debug.Log("Balance: " + creditManager.Balance);
-        Debug.Log("Minimum Bet: " + creditManager.MinimumBet);
-        Debug.Log("Is Spinning: " + gameManager.IsSpinning);
-
+        // Wait until the current spin has finished.
         if (gameManager.IsSpinning)
             return;
 
-        if (!creditManager.CanAffordMinimumBet)
-        {
-            Debug.Log("Showing Game Over Panel");
-            gameOverPanel.SetActive(true);
-        }
-        else
-        {
-            gameOverPanel.SetActive(false);
-        }
+        // Show the popup when the player cannot
+        // afford the minimum bet.
+        gameOverPanel.SetActive(
+            !creditManager.CanAffordMinimumBet);
     }
 
     private void RestartGame()

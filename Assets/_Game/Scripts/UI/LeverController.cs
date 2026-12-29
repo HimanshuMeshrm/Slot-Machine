@@ -18,6 +18,8 @@ public class LeverController : MonoBehaviour
     [Header("Animation Settings")]
     [SerializeField] private float pullDuration = 0.2f;
 
+    [SerializeField] private SlotAudioManager audioManager;
+
     private bool isAnimating;
 
     private void OnEnable()
@@ -52,14 +54,14 @@ public class LeverController : MonoBehaviour
     {
         isAnimating = true;
 
-        // Display the pulled lever and start the game.
         leverImage.sprite = pulledSprite;
+
+        audioManager.PlayLeverPull();
 
         gameManager.StartSpin();
 
         yield return new WaitForSeconds(pullDuration);
 
-        // Return the lever to its original position.
         leverImage.sprite = idleSprite;
 
         isAnimating = false;

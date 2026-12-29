@@ -29,6 +29,14 @@ public class ReelController : MonoBehaviour
         }
 
         SettleSymbols();
+
+        // Randomize the initial visual appearance.
+        for (int i = 0; i < symbolImages.Length; i++)
+        {
+            symbolImages[i].sprite =
+                availableSymbols[Random.Range(
+                    0, availableSymbols.Length)];
+        }
     }
 
     private void SettleSymbols()

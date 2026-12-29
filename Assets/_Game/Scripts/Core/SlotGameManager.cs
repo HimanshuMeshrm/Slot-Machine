@@ -14,6 +14,10 @@ public class SlotGameManager : MonoBehaviour
 
     [SerializeField] private GameOverController gameOverController;
 
+    [SerializeField] private WinEffectsController winEffectsController;
+
+    [SerializeField] private SlotAudioManager audioManager;
+
     [Header("Symbol Data")]
     [SerializeField] private SymbolData[] symbols;
 
@@ -48,22 +52,26 @@ public class SlotGameManager : MonoBehaviour
         if (IsSpinning)
             return;
 
+        audioManager.PlayMusic();
+
         if (!creditManager.CanAffordBet)
         {
-            uiController.ShowStatus(
-                "Insufficient credits!");
-
+            uiController.ShowStatus("Insufficient credits!");
             return;
         }
 
+        audioManager.PlayButtonClick();
+
         StartCoroutine(SpinSequence());
     }
+
 
     private IEnumerator SpinSequence()
     {
         IsSpinning = true;
 
-        // Store the bet for this specific spin.
+        winEffectsController.HideWin();
+
         int spinBet = creditManager.CurrentBet;
 
         spinButton.interactable = false;
@@ -74,10 +82,13 @@ public class SlotGameManager : MonoBehaviour
         uiController.ShowWin(0);
         uiController.ShowStatus("Spinning...");
 
-        // Determine results before animation begins.
+        // Generate outcomes before animation.
         OutcomeGenerator.Generate(
             spinResults, symbols.Length);
 
+        audioManager.StartReelSound();
+
+        // Start all reels with staggered stopping times.
         for (int i = 0; i < reels.Length; i++)
         {
             float duration =
@@ -86,13 +97,18 @@ public class SlotGameManager : MonoBehaviour
             reels[i].Spin(spinResults[i], duration);
         }
 
+        // Play a mechanical sound as each reel stops.
         for (int i = 0; i < reels.Length; i++)
         {
             while (reels[i].IsSpinning)
             {
                 yield return null;
             }
+
+            audioManager.PlayReelStop();
         }
+
+        audioManager.StopReelSound();
 
         EvaluateResult(spinBet);
 
@@ -102,9 +118,8 @@ public class SlotGameManager : MonoBehaviour
         uiController.SetBetButtonsInteractable(true);
 
         gameOverController.CheckBalance();
-
-
     }
+
 
     private void EvaluateResult(int spinBet)
     {
@@ -117,15 +132,25 @@ public class SlotGameManager : MonoBehaviour
         {
             creditManager.AddCredits(payout);
 
-            string winningSymbol =
-                symbols[spinResults[0]].SymbolName;
+            SymbolData winningSymbol =
+                symbols[spinResults[0]];
+
+            bool isJackpot =
+                winningSymbol.SymbolName == "Seven";
 
             uiController.ShowStatus(
-                $"{winningSymbol} WIN! +{payout} CR");
+                $"{winningSymbol.SymbolName} WIN! +{payout} CR");
+
+            winEffectsController.ShowWin();
+
+            audioManager.PlayWin(isJackpot);
         }
         else
         {
+            winEffectsController.HideWin();
+
             uiController.ShowStatus("No match. Try again!");
         }
     }
+
 }

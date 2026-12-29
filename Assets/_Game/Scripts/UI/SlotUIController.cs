@@ -49,13 +49,20 @@ public class SlotUIController : MonoBehaviour
 
     private void RefreshCredits()
     {
-        balanceText.text = $"Balance: {creditManager.Balance}";
-        betText.text = $"Bet: {creditManager.CurrentBet}";
+        balanceText.text =
+            $"<size=24><color=#BDB4D4>BALANCE</color></size>\n" +
+            $"<color=#FFCF69>{creditManager.Balance:N0} CR</color>";
+
+        betText.text =
+            $"<size=24><color=#BDB4D4>TOTAL BET</color></size>\n" +
+            $"<color=#FFCF69>{creditManager.CurrentBet:N0} CR</color>";
     }
 
     public void ShowWin(int amount)
     {
-        lastWinText.text = $"Win: {amount}";
+        lastWinText.text =
+            $"<size=24><color=#BDB4D4>LAST WIN</color></size>\n" +
+            $"<color=#FFCF69>{amount:N0} CR</color>";
     }
 
     public void ShowStatus(string message)
