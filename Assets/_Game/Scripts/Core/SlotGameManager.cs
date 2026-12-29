@@ -12,6 +12,8 @@ public class SlotGameManager : MonoBehaviour
     [SerializeField] private CreditManager creditManager;
     [SerializeField] private SlotUIController uiController;
 
+    [SerializeField] private GameOverController gameOverController;
+
     [Header("Symbol Data")]
     [SerializeField] private SymbolData[] symbols;
 
@@ -98,6 +100,10 @@ public class SlotGameManager : MonoBehaviour
 
         spinButton.interactable = true;
         uiController.SetBetButtonsInteractable(true);
+
+        gameOverController.CheckBalance();
+
+
     }
 
     private void EvaluateResult(int spinBet)

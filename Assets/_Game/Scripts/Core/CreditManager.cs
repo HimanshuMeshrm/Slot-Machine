@@ -17,6 +17,11 @@ public class CreditManager : MonoBehaviour
 
     public bool CanAffordBet => Balance >= CurrentBet;
 
+    public int MinimumBet => minimumBet;
+
+    public bool CanAffordMinimumBet =>
+        Balance >= minimumBet;
+
     public event Action OnCreditsChanged;
 
     private void Awake()
