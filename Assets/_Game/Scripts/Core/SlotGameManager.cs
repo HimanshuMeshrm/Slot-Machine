@@ -8,11 +8,17 @@ public class SlotGameManager : MonoBehaviour
     [Header("Reel References")]
     [SerializeField] private ReelController[] reels;
 
+    [Header("Manager References")]
+    [SerializeField] private CreditManager creditManager;
+    [SerializeField] private SlotUIController uiController;
+
+    [Header("Symbol Data")]
+    [SerializeField] private SymbolData[] symbols;
+
     [Header("UI References")]
     [SerializeField] private Button spinButton;
 
-    [Header("Game Settings")]
-    [SerializeField] private int symbolCount = 4;
+    [Header("Spin Settings")]
     [SerializeField] private float baseSpinDuration = 2f;
     [SerializeField] private float reelStopDelay = 0.5f;
 
@@ -40,30 +46,44 @@ public class SlotGameManager : MonoBehaviour
         if (IsSpinning)
             return;
 
+        if (!creditManager.CanAffordBet)
+        {
+            uiController.ShowStatus(
+                "Insufficient credits!");
+
+            return;
+        }
+
         StartCoroutine(SpinSequence());
     }
 
     private IEnumerator SpinSequence()
     {
         IsSpinning = true;
+
+        // Store the bet for this specific spin.
+        int spinBet = creditManager.CurrentBet;
+
         spinButton.interactable = false;
+        uiController.SetBetButtonsInteractable(false);
 
-        // Generate outcomes before starting animations.
-        for (int i = 0; i < reels.Length; i++)
-        {
-            spinResults[i] = Random.Range(0, symbolCount);
-        }
+        creditManager.TryDeductBet();
 
-        // Start all reels with different stopping times.
+        uiController.ShowWin(0);
+        uiController.ShowStatus("Spinning...");
+
+        // Determine results before animation begins.
+        OutcomeGenerator.Generate(
+            spinResults, symbols.Length);
+
         for (int i = 0; i < reels.Length; i++)
         {
             float duration =
-                baseSpinDuration + (i * reelStopDelay);
+                baseSpinDuration + i * reelStopDelay;
 
             reels[i].Spin(spinResults[i], duration);
         }
 
-        // Wait until every reel has finished.
         for (int i = 0; i < reels.Length; i++)
         {
             while (reels[i].IsSpinning)
@@ -72,32 +92,34 @@ public class SlotGameManager : MonoBehaviour
             }
         }
 
-        EvaluateResult();
+        EvaluateResult(spinBet);
 
         IsSpinning = false;
+
         spinButton.interactable = true;
+        uiController.SetBetButtonsInteractable(true);
     }
 
-    private void EvaluateResult()
+    private void EvaluateResult(int spinBet)
     {
-        bool isWin = true;
+        int payout = PayoutCalculator.CalculatePayout(
+            spinResults, symbols, spinBet);
 
-        for (int i = 1; i < spinResults.Length; i++)
-        {
-            if (spinResults[i] != spinResults[0])
-            {
-                isWin = false;
-                break;
-            }
-        }
+        uiController.ShowWin(payout);
 
-        if (isWin)
+        if (payout > 0)
         {
-            Debug.Log("WIN! All symbols match.");
+            creditManager.AddCredits(payout);
+
+            string winningSymbol =
+                symbols[spinResults[0]].SymbolName;
+
+            uiController.ShowStatus(
+                $"{winningSymbol} WIN! +{payout} CR");
         }
         else
         {
-            Debug.Log("No match. Try again!");
+            uiController.ShowStatus("No match. Try again!");
         }
     }
 }
