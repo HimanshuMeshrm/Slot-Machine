@@ -235,6 +235,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3751909848887336129}
   - component: {fileID: 5936762724832001358}
+  - component: {fileID: 6418909892692187202}
   m_Layer: 5
   m_Name: SlotReel
   m_TagString: Untagged
@@ -276,6 +277,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
   m_Padding: {x: 0, y: 0, z: 0, w: 0}
   m_Softness: {x: 0, y: 0}
+--- !u!114 &6418909892692187202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5598668121864471985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7f39da57ffbf124b9e39e540bde3026, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReelController
+  symbolImages:
+  - {fileID: 8805886387875300819}
+  - {fileID: 4730104797018246235}
+  - {fileID: 6819750280222129190}
+  - {fileID: 4289102233592202755}
+  availableSymbols:
+  - {fileID: 21300000, guid: 302a86e4d11aae74998e04eff9ed43b1, type: 3}
+  - {fileID: 21300000, guid: 4b6cae05fe286c847a7688a18074351e, type: 3}
+  - {fileID: 21300000, guid: 9be585f5456d73b43af1634d1fefb299, type: 3}
+  - {fileID: 21300000, guid: 86f8d35bd5a97aa4ea34488a43fb01c8, type: 3}
+  symbolSpacing: 66.66667
+  spinDuration: 2
+  spinSteps: 24
 --- !u!1 &5601816524807955711
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 084c95447d545d8498d708040451f71e, type: 3}
+  m_Name: BellData
+  m_EditorClassIdentifier: Assembly-CSharp::SymbolData
+  symbolName: Bell
+  symbolSprite: {fileID: 21300000, guid: 9be585f5456d73b43af1634d1fefb299, type: 3}
+  payoutMultiplier: 12
