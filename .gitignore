@@ -9,8 +9,12 @@
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
-/[Bb]uild/
+# Ignore builds except the required WebGL release
+/[Bb]uild/*
+!/[Bb]uild/WebGL/
+!/[Bb]uild/WebGL/**
 /[Bb]uilds/
+
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 *.log
